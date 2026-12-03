@@ -1,0 +1,423 @@
+/*
+ * Typora Theme - Gazette Dark
+ * Warm charcoal dark variant of Gazette (forked from Typora Newsprint)
+ */
+
+@import "./gazette.css";
+
+:root {
+	--bg-color: #1c1b18;
+	--side-bar-bg-color: #161512;
+	--text-color: #e6e1d6;
+	--control-text-color: #a8a095;
+	--control-text-hover-color: #f4f1ea;
+	--meta-content-color: #9e9689;
+
+	--active-file-bg-color: #312e28;
+	--active-file-text-color: #f4f1ea;
+	--active-file-border-color: #7ab0d4;
+	--item-hover-bg-color: #282621;
+	--item-hover-text-color: #f4f1ea;
+
+	--select-text-bg-color: rgba(122, 176, 212, 0.28);
+	--select-text-font-color: #f4f1ea;
+	--search-select-bg-color: rgba(122, 176, 212, 0.4);
+	--search-select-text-color: #f4f1ea;
+
+	--rawblock-edit-panel-bd: #35322c;
+	--window-border: 1px solid #2e2b25;
+	--md-char-color: #7d776d;
+	--heading-char-color: #7d776d;
+	--primary-color: #7ab0d4;
+	--primary-btn-border-color: #7ab0d4;
+	--primary-btn-text-color: #1c1b18;
+
+	--gazette-surface: #25231f;
+	--gazette-surface-alt: #2b2924;
+	--gazette-border: #3d3932;
+	--gazette-muted: #a0988c;
+	--gazette-link: #7ab0d4;
+	--gazette-code-text: #dfd5c2;
+}
+
+/* Base Canvas & Typography */
+
+html,
+body,
+content {
+	background-color: var(--bg-color);
+	color: var(--text-color);
+}
+
+pre {
+	--select-text-bg-color: rgba(122, 176, 212, 0.32);
+	--select-text-font-color: #f4f1ea;
+}
+
+/* Headings & Horizontal Rule */
+
+h1 {
+	border-color: var(--gazette-border);
+}
+
+hr {
+	border-color: var(--gazette-border);
+}
+
+/* Links */
+
+a {
+	color: var(--gazette-link);
+}
+
+a:hover,
+a:active {
+	color: #9ac5e3;
+}
+
+/* Highlight */
+
+mark {
+	background-color: rgba(212, 176, 98, 0.32);
+	color: #f4f1ea;
+	padding: 0 2px;
+	border-radius: 2px;
+}
+
+/* Blockquote */
+
+blockquote {
+	border-color: #575147;
+	color: var(--gazette-muted);
+}
+
+/* Tables */
+
+thead {
+	background-color: var(--gazette-surface-alt);
+}
+
+tr:nth-child(even) {
+	background: var(--gazette-surface);
+}
+
+table tr th,
+table tr td {
+	border-color: var(--gazette-border);
+}
+
+/* Inline Code & Fenced Code Blocks */
+
+code,
+.md-fences {
+	background-color: var(--gazette-surface);
+	color: var(--gazette-code-text);
+}
+
+.md-fences {
+	border: 1px solid var(--gazette-border);
+	border-radius: 2px;
+}
+
+/* Task Lists */
+
+.md-task-list-item > input:before {
+	color: #5a554c;
+	background-color: var(--bg-color);
+}
+
+.md-task-list-item > input:checked:before,
+.md-task-list-item > input[checked]:before {
+	color: var(--text-color);
+}
+
+/* Front Matter, Meta & Image Path */
+
+.md-meta,
+.md-before,
+.md-after {
+	color: #827b70;
+}
+
+#write pre.md-meta-block {
+	color: var(--gazette-muted);
+	background: var(--gazette-surface);
+	padding: 0.75em 1em;
+	border-radius: 2px;
+}
+
+.md-image > .md-meta {
+	color: #d48c7e;
+}
+
+#write > h3.md-focus:before,
+#write > h4.md-focus:before,
+#write > h5.md-focus:before,
+#write > h6.md-focus:before {
+	color: #7d776d;
+	border-color: #575147;
+}
+
+/* Table of Contents */
+
+.md-toc-content:empty:before,
+.md-toc-item {
+	color: var(--gazette-link);
+}
+
+#write div.md-toc-tooltip {
+	background-color: var(--bg-color);
+	color: var(--gazette-muted);
+}
+
+/* Sidebar & Outline */
+
+#typora-sidebar {
+	background-color: var(--side-bar-bg-color);
+	color: var(--text-color);
+	-webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, 0.55);
+	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.55);
+}
+
+.pin-outline #typora-sidebar {
+	background: var(--side-bar-bg-color);
+	box-shadow: none;
+	border-right: 1px dashed var(--gazette-border);
+}
+
+.pin-outline #typora-sidebar:hover .outline-title-wrapper {
+	border-left: 1px dashed var(--gazette-border);
+}
+
+.outline-item:hover {
+	background-color: var(--item-hover-bg-color);
+	border-left: 28px solid var(--item-hover-bg-color);
+	border-right: 18px solid var(--item-hover-bg-color);
+}
+
+.typora-node .outline-item:hover {
+	border-right: 28px solid var(--item-hover-bg-color);
+}
+
+.file-list-item {
+	color: var(--gazette-muted);
+	border-bottom-color: var(--gazette-border);
+}
+
+.file-list-item.active {
+	background-color: var(--active-file-bg-color);
+	color: var(--active-file-text-color);
+}
+
+#sidebar-loading-template,
+#sidebar-loading-template.file-list-item {
+	color: var(--gazette-muted);
+}
+
+/* Modals, Popovers, Menus & Titlebar */
+
+.modal-content,
+.dropdown-menu,
+.context-menu,
+.popover,
+#typora-quick-open,
+.auto-suggest-container {
+	background-color: var(--gazette-surface);
+	color: var(--text-color);
+	border-color: var(--gazette-border);
+}
+
+.dropdown-menu .divider {
+	border-color: var(--gazette-border);
+	background-color: var(--gazette-border);
+}
+
+.dropdown-menu > li > a {
+	color: var(--text-color);
+}
+
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus,
+.dropdown-menu > .active > a {
+	background-color: var(--active-file-bg-color);
+	color: var(--active-file-text-color);
+}
+
+.megamenu-menu,
+#top-titlebar,
+#top-titlebar *,
+.megamenu-content {
+	background: var(--bg-color);
+	color: var(--text-color);
+}
+
+.megamenu-menu-header {
+	border-bottom: 1px dashed var(--gazette-border);
+}
+
+.megamenu-menu {
+	border-right: 1px dashed var(--gazette-border);
+}
+
+header,
+.context-menu,
+.megamenu-content,
+footer {
+	color: var(--text-color);
+}
+
+#megamenu-back-btn {
+	color: var(--text-color);
+	border-color: var(--gazette-border);
+}
+
+.megamenu-menu-header #megamenu-menu-header-title:before {
+	color: var(--text-color);
+}
+
+.megamenu-menu-list li a:hover,
+.megamenu-menu-list li a.active,
+.long-btn:hover {
+	color: var(--active-file-text-color);
+	background-color: var(--active-file-bg-color);
+}
+
+.megamenu-menu-panel .btn {
+	background-color: var(--gazette-surface-alt);
+	color: var(--text-color);
+	border: 1px solid var(--gazette-border);
+}
+
+.typora-sourceview-on #toggle-sourceview-btn,
+.ty-show-word-count #footer-word-count {
+	background: var(--gazette-surface-alt);
+	color: var(--text-color);
+}
+
+input,
+textarea {
+	background-color: var(--gazette-surface);
+	color: var(--text-color);
+	border: 1px solid var(--gazette-border);
+}
+
+.ty-preferences .window-header {
+	border-bottom: 1px dashed var(--gazette-border);
+}
+
+.searchpanel-search-option-btn.active {
+	background: var(--active-file-bg-color);
+	color: var(--active-file-text-color);
+}
+
+.export-detail,
+.light .export-detail,
+.light .export-item.active,
+.light .export-items-list-control {
+	background: var(--gazette-surface-alt);
+	color: var(--text-color);
+}
+
+/* CodeMirror Syntax Highlighting (Warm Editorial Dark) */
+
+.cm-s-inner.CodeMirror {
+	background-color: var(--gazette-surface);
+	color: var(--gazette-code-text);
+}
+
+.CodeMirror-gutters {
+	background-color: var(--gazette-surface);
+	border-right: 1px solid var(--gazette-border);
+}
+
+.CodeMirror-linenumber {
+	color: #6e685f;
+}
+
+.CodeMirror div.CodeMirror-cursor {
+	border-left: 1px solid var(--text-color);
+}
+
+.cm-s-inner div.CodeMirror-selected,
+.cm-s-inner.CodeMirror-focused div.CodeMirror-selected {
+	background: rgba(122, 176, 212, 0.24) !important;
+}
+
+.cm-s-inner .cm-keyword {
+	color: #d98a7c !important;
+}
+
+.cm-s-inner .cm-operator {
+	color: #cbb89d !important;
+}
+
+.cm-s-inner .cm-variable,
+.cm-s-inner .cm-property,
+.cm-s-inner .cm-quote {
+	color: #e6e1d6 !important;
+}
+
+.cm-s-inner .cm-variable-2,
+.cm-s-inner .cm-builtin,
+.cm-s-inner .cm-tag {
+	color: #7ab0d4 !important;
+}
+
+.cm-s-inner .cm-variable-3,
+.cm-s-inner .cm-type,
+.cm-s-inner .cm-atom {
+	color: #c7a4d6 !important;
+}
+
+.cm-s-inner .cm-number {
+	color: #d9b677 !important;
+}
+
+.cm-s-inner .cm-def,
+.cm-s-inner .cm-qualifier,
+.cm-s-inner .cm-header {
+	color: #e8c98e !important;
+}
+
+.cm-s-inner .cm-string {
+	color: #9dbf8e !important;
+}
+
+.cm-s-inner .cm-string-2 {
+	color: #8ab8a8 !important;
+}
+
+.cm-s-inner .cm-comment {
+	color: #7d776d !important;
+	font-style: italic;
+}
+
+.cm-s-inner .cm-meta,
+.cm-s-inner .cm-attribute {
+	color: #b5a692 !important;
+}
+
+.cm-s-inner .cm-link,
+.cm-s-typora-default .cm-link {
+	color: var(--gazette-link) !important;
+}
+
+.cm-s-inner .cm-error {
+	color: #f4f1ea !important;
+	background-color: rgba(217, 107, 94, 0.35) !important;
+}
+
+.cm-s-inner .CodeMirror-matchingbracket {
+	text-decoration: underline;
+	color: #f4f1ea !important;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar-thumb {
+	background: #3d3932;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: #524d44;
+}
