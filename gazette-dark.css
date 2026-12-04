@@ -34,10 +34,12 @@
 
 	--gazette-surface: #25231f;
 	--gazette-surface-alt: #2b2924;
+	--gazette-code-bg: #38352e;
+	--gazette-fences-bg: #2f2c26;
 	--gazette-border: #3d3932;
 	--gazette-muted: #a0988c;
 	--gazette-link: #7ab0d4;
-	--gazette-code-text: #dfd5c2;
+	--gazette-code-text: #ece3d2;
 }
 
 /* Base Canvas & Typography */
@@ -108,15 +110,18 @@ table tr td {
 
 /* Inline Code & Fenced Code Blocks */
 
-code,
-.md-fences {
-	background-color: var(--gazette-surface);
+code {
+	background-color: var(--gazette-code-bg);
 	color: var(--gazette-code-text);
 }
 
 .md-fences {
-	border: 1px solid var(--gazette-border);
-	border-radius: 2px;
+	background-color: var(--gazette-fences-bg);
+	color: var(--gazette-code-text);
+}
+
+.md-fences code {
+	background-color: transparent;
 }
 
 /* Task Lists */
@@ -321,13 +326,13 @@ textarea {
 /* CodeMirror Syntax Highlighting (Warm Editorial Dark) */
 
 .cm-s-inner.CodeMirror {
-	background-color: var(--gazette-surface);
+	background-color: var(--gazette-fences-bg);
 	color: var(--gazette-code-text);
 }
 
 .CodeMirror-gutters {
-	background-color: var(--gazette-surface);
-	border-right: 1px solid var(--gazette-border);
+	background-color: var(--gazette-fences-bg);
+	border-right: 1px solid #454038;
 }
 
 .CodeMirror-linenumber {
